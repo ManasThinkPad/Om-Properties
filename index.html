@@ -15,12 +15,12 @@
     <style>
         /* ==================== 1. LUXURY THEME VARIABLES ==================== */
         :root {
-            --primary: #0f172a;       
-            --secondary: #334155;     
-            --gold-start: #d4af37;    
-            --gold-end: #f5d76e;      
+            --primary: #0f172a;       /* Deep Navy */
+            --secondary: #334155;     /* Slate */
+            --gold-start: #d4af37;    /* Metallic Gold */
+            --gold-end: #f5d76e;      /* Lighter Gold */
             --white: #ffffff;
-            --off-white: #f8fafc;
+            --off-white: #f1f5f9;     /* Slightly darker white for contrast */
             --font-heading: 'Playfair Display', serif;
             --font-body: 'Manrope', sans-serif;
             --shadow-soft: 0 20px 40px -10px rgba(0,0,0,0.1);
@@ -49,40 +49,39 @@
         /* ==================== 3. BACKGROUND (Mobile Optimized) ==================== */
         #canvas-container {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
-            /* Default for desktop: gradient + 3D particles */
-            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f1f5f9 100%);
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e2e8f0 100%);
         }
 
         /* ==================== 4. GLASS NAVIGATION ==================== */
         nav {
             position: fixed; top: 0; width: 100%; padding: 1.2rem 5%;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(0,0,0,0.05); z-index: 1000;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05); z-index: 1000;
             transition: all 0.4s ease;
         }
         .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; color: var(--primary); display: flex; align-items: center; gap: 12px; }
         .logo i { color: var(--gold-start); }
         .nav-links { display: flex; gap: 3rem; list-style: none; }
-        .nav-links a { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; position: relative; }
-        .nav-links a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -5px; left: 0; background: var(--gold-start); transition: width 0.3s; }
+        .nav-links a { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; position: relative; color: var(--primary); }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--gold-start); transition: width 0.3s; }
         .nav-links a:hover::after { width: 100%; }
         .btn-gold {
-            background: linear-gradient(135deg, var(--gold-start), #c5a028);
+            background: var(--primary); /* Navy Button for contrast */
             color: white; padding: 0.9rem 2.2rem; font-size: 0.85rem;
-            border-radius: 0px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
-            border: none; cursor: pointer; box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.4);
+            border-radius: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+            border: 1px solid var(--primary); cursor: pointer; box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.3);
             transition: 0.3s;
         }
-        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 15px 30px -5px rgba(212, 175, 55, 0.6); }
+        .btn-gold:hover { background: var(--gold-start); border-color: var(--gold-start); color: var(--primary); }
 
         /* ==================== 5. HERO SECTION ==================== */
-        .hero { min-height: 100vh; padding: 8rem 5% 4rem; display: flex; align-items: center; justify-content: space-between; gap: 5rem; }
+        .hero { min-height: 100vh; padding: 9rem 5% 4rem; display: flex; align-items: center; justify-content: space-between; gap: 5rem; }
         .hero-text { flex: 1; opacity: 0; transform: translateY(30px); } 
-        .badge { display: inline-block; font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gold-start); margin-bottom: 1.5rem; padding-bottom: 5px; border-bottom: 1px solid var(--gold-start); }
-        .hero h1 { font-size: 4rem; line-height: 1.15; margin-bottom: 1.5rem; }
-        .hero p { font-size: 1.15rem; color: var(--secondary); margin-bottom: 3rem; max-width: 520px; font-weight: 300; }
+        .badge { display: inline-block; font-family: var(--font-body); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; color: var(--primary); margin-bottom: 1.5rem; padding-bottom: 5px; border-bottom: 2px solid var(--gold-start); }
+        .hero h1 { font-size: 4rem; line-height: 1.15; margin-bottom: 1.5rem; color: var(--primary); }
+        .hero p { font-size: 1.15rem; color: var(--secondary); margin-bottom: 3rem; max-width: 520px; font-weight: 400; }
         .hero-img-container { flex: 1.1; position: relative; height: 600px; }
         .hero-img { width: 100%; height: 100%; object-fit: cover; border: 10px solid white; outline: 1px solid rgba(0,0,0,0.1); box-shadow: var(--shadow-soft); transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1); }
         .hero-img-container:hover .hero-img { transform: scale(1.02); }
@@ -93,67 +92,73 @@
         .stat-num { font-size: 3rem; color: var(--gold-start); font-weight: 400; font-family: var(--font-heading); margin-bottom: 0.5rem; }
         .stat-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.7; }
 
-        /* ==================== 7. THE PROCESS (NEW SECTION) ==================== */
+        /* ==================== 7. THE PROCESS ==================== */
         .process-section { padding: 8rem 5%; background: white; text-align: center; }
         .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem; margin-top: 4rem; }
-        .process-item { opacity: 0.8; transition: 0.3s; }
+        .process-item { opacity: 0.9; transition: 0.3s; }
         .process-item:hover { opacity: 1; transform: translateY(-10px); }
-        .process-icon { font-size: 2.5rem; color: var(--gold-start); margin-bottom: 1.5rem; display: inline-block; background: var(--off-white); width: 80px; height: 80px; line-height: 80px; border-radius: 50%; }
-        .process-item h3 { font-size: 1.2rem; margin-bottom: 1rem; }
-        .process-item p { font-size: 0.9rem; color: var(--secondary); max-width: 300px; margin: 0 auto; }
+        /* Navy Icon Background */
+        .process-icon { font-size: 2rem; color: var(--gold-start); margin-bottom: 1.5rem; display: inline-block; background: var(--primary); width: 80px; height: 80px; line-height: 80px; border-radius: 50%; box-shadow: 0 10px 20px rgba(15,23,42,0.2); }
+        .process-item h3 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--primary); }
+        .process-item p { font-size: 0.95rem; color: var(--secondary); max-width: 300px; margin: 0 auto; }
 
-        /* ==================== 8. FEATURED LISTINGS ==================== */
-        .listings { padding: 8rem 5%; background: var(--off-white); }
-        .section-header { text-align: center; margin-bottom: 5rem; }
-        .section-header h2 { font-size: 3rem; margin-top: 1rem; }
-        .sub-head { color: var(--gold-start); font-weight: 700; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 3rem; }
-        .card { background: white; transition: 0.4s ease; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border-radius: 4px; transform-style: preserve-3d; }
-        .card-img-wrap { position: relative; height: 300px; overflow: hidden; border-radius: 4px 4px 0 0; }
-        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 0.7s; }
-        .tag { position: absolute; top: 20px; left: 20px; background: white; color: var(--primary); padding: 8px 16px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; z-index: 2; }
-        .card-info { padding: 2rem; transform: translateZ(20px); }
-        .price { color: var(--gold-start); font-size: 1.4rem; font-family: var(--font-heading); margin-bottom: 0.5rem; display: block; }
-        .card h3 { font-size: 1.2rem; margin-bottom: 1.5rem; }
-        .card-details { display: flex; gap: 1.5rem; color: var(--secondary); font-size: 0.85rem; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; }
-
-        /* ==================== 9. NEIGHBORHOODS (NEW SECTION) ==================== */
+        /* ==================== 8. NEIGHBORHOODS (UPDATED) ==================== */
         .areas-section { padding: 8rem 5%; background: var(--primary); color: white; }
         .area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-        .area-card { position: relative; height: 300px; overflow: hidden; cursor: pointer; border-radius: 4px; }
-        .area-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; opacity: 0.7; }
-        .area-card:hover img { transform: scale(1.1); opacity: 0.4; }
-        .area-content { position: absolute; bottom: 0; left: 0; width: 100%; padding: 2rem; background: linear-gradient(to top, black, transparent); }
-        .area-content h3 { color: white; margin: 0; }
-        .area-content p { font-size: 0.9rem; color: var(--gold-start); margin: 0; }
+        .area-card { position: relative; height: 350px; overflow: hidden; cursor: pointer; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
+        .area-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.7s; opacity: 0.8; }
+        .area-card:hover img { transform: scale(1.1); opacity: 0.5; }
+        .area-content { position: absolute; bottom: 0; left: 0; width: 100%; padding: 2rem; background: linear-gradient(to top, #0f172a, transparent); }
+        .area-content h3 { color: white; margin: 0; font-size: 1.5rem; }
+        .area-content p { font-size: 0.9rem; color: var(--gold-start); margin: 0; text-transform: uppercase; letter-spacing: 1px; }
 
-        /* ==================== 10. TESTIMONIAL ==================== */
-        .testimonial-section { padding: 8rem 5%; background: white; text-align: center; }
-        .quote-icon { font-size: 3rem; color: var(--gold-start); opacity: 0.3; margin-bottom: 2rem; }
-        .quote-text { font-family: var(--font-heading); font-size: 2rem; line-height: 1.4; max-width: 900px; margin: 0 auto 3rem; color: var(--primary); font-style: italic; }
+        /* ==================== 9. FEATURED LISTINGS ==================== */
+        .listings { padding: 8rem 5%; background: var(--off-white); }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-header h2 { font-size: 3rem; margin-top: 1rem; color: var(--primary); }
+        .sub-head { color: var(--gold-start); font-weight: 700; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 3rem; }
+        .card { background: white; transition: 0.4s ease; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border-radius: 4px; transform-style: preserve-3d; border-bottom: 3px solid transparent; }
+        /* Navy Border on Hover */
+        .card:hover { border-bottom: 3px solid var(--primary); }
+        
+        .card-img-wrap { position: relative; height: 280px; overflow: hidden; border-radius: 4px 4px 0 0; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 0.7s; }
+        .tag { position: absolute; top: 20px; left: 20px; background: var(--primary); color: white; padding: 6px 14px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; z-index: 2; }
+        .card-info { padding: 2rem; transform: translateZ(20px); }
+        .price { color: var(--primary); font-size: 1.4rem; font-family: var(--font-heading); margin-bottom: 0.5rem; display: block; font-weight: 700; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--secondary); }
+        .card-details { display: flex; gap: 1.5rem; color: var(--secondary); font-size: 0.85rem; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; }
+
+        /* ==================== 10. TESTIMONIAL (NAVY THEME) ==================== */
+        .testimonial-section { padding: 8rem 5%; background: var(--primary); text-align: center; color: white; }
+        .quote-icon { font-size: 3rem; color: var(--gold-start); opacity: 1; margin-bottom: 2rem; }
+        .quote-text { font-family: var(--font-heading); font-size: 2rem; line-height: 1.4; max-width: 900px; margin: 0 auto 3rem; color: white; font-style: italic; }
+        .testimonial-author h4 { color: var(--gold-start); margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+        .testimonial-author small { color: rgba(255,255,255,0.7); }
 
         /* ==================== 11. FOUNDER ==================== */
-        .founder-section { padding: 6rem 10%; background: #f1f5f9; display: flex; align-items: center; gap: 5rem; }
-        .founder-img { width: 350px; height: 450px; object-fit: cover; box-shadow: -20px 20px 0 rgba(15, 23, 42, 0.05); filter: grayscale(100%); transition: 0.5s; }
+        .founder-section { padding: 6rem 10%; background: white; display: flex; align-items: center; gap: 5rem; }
+        .founder-img { width: 350px; height: 450px; object-fit: cover; box-shadow: 20px 20px 0 var(--primary); filter: grayscale(100%); transition: 0.5s; }
         .founder-section:hover .founder-img { filter: grayscale(0%); }
 
         /* ==================== 12. CALCULATOR ==================== */
-        .calc-box { background: white; padding: 3rem; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .calc-box { background: white; padding: 3rem; border-radius: 4px; box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1); border: 1px solid rgba(0,0,0,0.05); transition: transform 0.3s; }
         .calc-box:hover { transform: translateY(-5px); }
         .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; text-align: left; }
-        .calc-input-group label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.8rem; color: var(--secondary); }
-        .calc-input-group input { width: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 6px; font-family: var(--font-body); font-size: 1rem; transition: 0.3s; background: #f8fafc; }
-        .calc-input-group input:focus { outline: none; border-color: var(--gold-start); background: white; box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1); }
+        .calc-input-group label { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.8rem; color: var(--primary); }
+        .calc-input-group input { width: 100%; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 4px; font-family: var(--font-body); font-size: 1rem; transition: 0.3s; background: #fff; }
+        .calc-input-group input:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.1); }
 
         /* ==================== 13. CONTACT & FOOTER ==================== */
         .contact { background: var(--primary); color: white; padding: 8rem 5%; }
         .contact-container { display: flex; gap: 5rem; max-width: 1200px; margin: 0 auto; }
-        .form-box { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding: 3rem; border: 1px solid rgba(255,255,255,0.1); flex: 1; }
+        .form-box { background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); padding: 3rem; border: 1px solid rgba(255,255,255,0.1); flex: 1; }
         .form-group input { width: 100%; padding: 1.2rem; margin-bottom: 1.5rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: white; font-family: var(--font-body); }
         .form-group input:focus { outline: none; border-color: var(--gold-start); }
         .form-group label { margin-bottom: 0.5rem; display: block; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
         
-        footer { background: #020617; color: #64748b; padding: 5rem 5% 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        footer { background: #020617; color: #94a3b8; padding: 5rem 5% 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
         .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); z-index: 2000; transition: 0.3s; }
         .whatsapp-float:hover { transform: scale(1.1); }
 
@@ -162,26 +167,17 @@
         .reveal.active { opacity: 1; transform: translateY(0); }
         @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ==================== 14. MOBILE OPTIMIZATION (CRITICAL) ==================== */
+        /* ==================== 14. MOBILE OPTIMIZATION ==================== */
         @media (max-width: 768px) {
-            /* Disable heavy 3D background on mobile */
             #canvas-container { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
-            
-            /* Tighten padding */
             .hero, .listings, .process-section, .areas-section, .testimonial-section, .contact { padding: 4rem 5%; }
             .hero h1 { font-size: 2.5rem; }
-            
-            /* Stack columns */
             .nav-links { display: none; }
             .hero, .founder-section, .contact-container { flex-direction: column; }
             .stats { grid-template-columns: 1fr 1fr; }
             .process-grid { grid-template-columns: 1fr; gap: 2rem; }
-            
-            /* Adjust Images */
             .hero-img-container { height: 350px; width: 100%; margin-top: 2rem; }
             .founder-img { width: 100%; height: auto; }
-            
-            /* Modal Fix */
             #property-modal > div { grid-template-columns: 1fr; max-height: 85vh; }
             #property-modal img { height: 200px; }
             #property-modal > div > div:last-child { padding: 1.5rem; }
@@ -209,10 +205,10 @@
         <div class="hero-text reveal">
             <span class="badge">ESTABLISHED 2010</span>
             <h1>Premium Living <br><span class="text-gold">Redefined.</span></h1>
-            <p>Curating Mumbai's most exclusive residential and commercial portfolios. Experience transparency, legal clarity, and a seamless journey to your new address.</p>
+            <p>Your trusted partner for buying, selling, and leasing properties in Mumbai's Central Suburbs. We bring legal clarity and transparency to every deal.</p>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
                 <a href="#listings" class="btn-gold">View Collection</a>
-                <a href="#contact" style="padding: 0.9rem 2.2rem; font-weight: 600; border: 1px solid var(--primary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem;">Contact Us</a>
+                <a href="#contact" style="padding: 0.9rem 2.2rem; font-weight: 700; border: 1px solid var(--primary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; background: transparent;">Contact Us</a>
             </div>
         </div>
         <div class="hero-img-container reveal">
@@ -270,24 +266,24 @@
         </div>
         <div class="area-grid reveal">
             <div class="area-card">
-                <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600" alt="Bandra">
+                <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?auto=format&fit=crop&w=600&q=80" alt="Ghatkopar">
                 <div class="area-content">
-                    <h3>Bandra West</h3>
-                    <p>The Queen of Suburbs</p>
+                    <h3>Ghatkopar</h3>
+                    <p>Connectivity Hub & Metro Access</p>
                 </div>
             </div>
             <div class="area-card">
-                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600" alt="Khar">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" alt="Vikhroli">
                 <div class="area-content">
-                    <h3>Khar West</h3>
-                    <p>Peaceful Luxury</p>
+                    <h3>Vikhroli</h3>
+                    <p>The Green Corporate Belt</p>
                 </div>
             </div>
             <div class="area-card">
-                <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b91d?auto=format&fit=crop&w=600" alt="Santa Cruz">
+                <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b91d?auto=format&fit=crop&w=600&q=80" alt="Powai">
                 <div class="area-content">
-                    <h3>Santa Cruz</h3>
-                    <p>Connectivity Hub</p>
+                    <h3>Powai</h3>
+                    <p>Premium Lake City</p>
                 </div>
             </div>
         </div>
@@ -305,11 +301,11 @@
     <section class="testimonial-section reveal">
         <i class="fa-solid fa-quote-left quote-icon"></i>
         <p class="quote-text">
-            "Mr. Prakash helped us find our dream flat in Bandra when we had almost given up. His transparency and knowledge of the legal process saved us lakhs. Truly a gentleman."
+            "Mr. Prakash helped us find our dream flat in Ghatkopar East when we had almost given up. His transparency and knowledge of the legal process saved us lakhs. Truly a gentleman."
         </p>
-        <div>
-            <h4 style="color: var(--gold-start); margin: 0; text-transform: uppercase; letter-spacing: 1px;">Rahul & Anjali Mehta</h4>
-            <small style="opacity: 0.6;">Homeowners, Bandra West</small>
+        <div class="testimonial-author">
+            <h4>Ranjit & Anjali Mehra</h4>
+            <small>Homeowners, Ghatkopar East</small>
         </div>
     </section>
 
@@ -318,7 +314,7 @@
         <div class="founder-content reveal">
             <span class="sub-head">Meet The Founder</span>
             <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; margin-top: 1rem;">Building Relationships,<br>Not Just Deals.</h2>
-            <p style="font-size: 1.1rem; color: var(--secondary); margin-bottom: 2rem; border-left: 3px solid var(--gold-start); padding-left: 1.5rem;">
+            <p style="font-size: 1.1rem; color: var(--secondary); margin-bottom: 2rem; border-left: 3px solid var(--primary); padding-left: 1.5rem;">
                 "In real estate, papers matter as much as the property. At Om Properties, we verify every document and negotiate every rupee so you can sleep soundly."
             </p>
             <div>
@@ -328,7 +324,7 @@
         </div>
     </section>
 
-    <section style="padding: 8rem 5%; background: linear-gradient(to bottom, var(--off-white), white); text-align: center;">
+    <section style="padding: 8rem 5%; background: var(--off-white); text-align: center;">
         <div style="max-width: 900px; margin: 0 auto;">
             <span class="sub-head">Financial Planning</span>
             <h2 style="font-size: 2.5rem; margin-bottom: 3rem; margin-top: 1rem;">Affordability Calculator</h2>
@@ -355,23 +351,23 @@
                 
                 <div id="emi-result" style="display: none; border-top: 1px solid #eee; padding-top: 2rem; animation: slideUp 0.5s ease;">
                     <span style="display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; color: var(--secondary); margin-bottom: 0.5rem;">ESTIMATED MONTHLY PAYMENT</span>
-                    <span id="monthly-emi" style="display: block; font-size: 3.5rem; font-family: var(--font-heading); color: var(--gold-start); line-height: 1;">₹ 0</span>
+                    <span id="monthly-emi" style="display: block; font-size: 3.5rem; font-family: var(--font-heading); color: var(--primary); line-height: 1;">₹ 0</span>
                     <small style="opacity: 0.6; font-size: 0.8rem; margin-top: 10px; display: block;">*Excluding taxes & insurance. Indicative only.</small>
                 </div>
             </div>
         </div>
     </section>
 
-    <div id="property-modal" style="display:none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.85); z-index: 5000; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+    <div id="property-modal" style="display:none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.9); z-index: 5000; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
         <div style="background: white; width: 90%; max-width: 900px; max-height: 90vh; overflow-y: auto; position: relative; animation: slideUp 0.4s ease; display: grid; grid-template-columns: 1fr 1fr;">
             <div style="height: 100%; min-height: 300px;">
                 <img id="modal-img" src="" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <div style="padding: 3rem; position: relative;">
                 <button onclick="closeModal()" style="position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 2.5rem; cursor: pointer; line-height: 1;">&times;</button>
-                <span id="modal-type" class="badge" style="margin-bottom: 1rem;"></span>
+                <span id="modal-type" class="badge" style="margin-bottom: 1rem; border-color: var(--gold-start); color: var(--gold-start);"></span>
                 <h2 id="modal-title" style="margin: 0 0 0.5rem 0; font-size: 1.8rem;"></h2>
-                <span id="modal-price" style="display: block; color: var(--gold-start); font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;"></span>
+                <span id="modal-price" style="display: block; color: var(--primary); font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;"></span>
                 <p id="modal-desc" style="color: #64748b; margin-bottom: 2rem; font-size: 0.95rem;"></p>
                 <h4 style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Premium Features</h4>
                 <ul id="modal-features" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 2rem; padding-left: 1rem; font-size: 0.9rem; color: var(--secondary);"></ul>
@@ -383,7 +379,7 @@
     <section class="contact" id="contact">
         <div class="contact-container">
             <div style="flex: 1;" class="reveal">
-                <span class="sub-head">Get In Touch</span>
+                <span class="sub-head" style="color: var(--gold-start);">Get In Touch</span>
                 <h2 style="font-size: 3rem; margin-top: 1rem; margin-bottom: 1rem;">Let's Discuss.</h2>
                 <p style="margin-bottom: 3rem; opacity: 0.8;">We invite you to our office for a cup of tea and a detailed consultation regarding your property requirements.</p>
                 <div style="margin-bottom: 2rem; display: flex; align-items: center; gap: 1.5rem;">
@@ -419,7 +415,7 @@
                         <label>Requirement</label>
                         <input type="text" name="subject" placeholder="Buying / Renting / Selling">
                     </div>
-                    <button type="submit" class="btn-gold" style="width: 100%;">Send Enquiry</button>
+                    <button type="submit" class="btn-gold" style="width: 100%; border-color: var(--gold-start); background: var(--gold-start); color: var(--primary);">Send Enquiry</button>
                 </form>
             </div>
         </div>
@@ -463,40 +459,40 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
-    // 1. DATA
+    // 1. DATA (UPDATED TO MATCH AREAS)
     const properties = [
         {
             id: 1,
-            title: "3 BHK Sea View, Bandra West",
-            price: "₹ 4.5 Cr",
+            title: "3 BHK Lake View, Powai",
+            price: "₹ 3.8 Cr",
             type: "Sale",
             image: "images/house1.jpg",
-            beds: 3, sqft: 1400,
-            features: ["Panoramic Sea View", "Italian Marble", "2 Covered Parkings", "Vastu Compliant"],
-            description: "A rare opportunity to own a sea-facing residence on Carter Road. This high-floor apartment features floor-to-ceiling windows, a servant quarter, and is part of a landmark society with high security.",
-            location: "Bandra West"
+            beds: 3, sqft: 1350,
+            features: ["Lake View", "Italian Marble", "Hiranandani Complex", "High Floor"],
+            description: "A stunning apartment overlooking Powai Lake. Located in a prestigious township with world-class amenities including a clubhouse, gym, and landscaped gardens.",
+            location: "Powai"
         },
         {
             id: 2,
-            title: "2 BHK Modern Apt, Khar",
-            price: "₹ 85,000 / mo",
-            type: "Rent",
+            title: "2 BHK Premium, Ghatkopar East",
+            price: "₹ 2.2 Cr",
+            type: "Sale",
             image: "images/house2.jpg",
-            beds: 2, sqft: 950,
-            features: ["Fully Furnished", "Gym in Building", "Garden Facing", "Pet Friendly"],
-            description: "Ideally located near Khar Gymkhana, this apartment comes fully loaded with white goods. Perfect for expats or small families looking for a quiet, green neighborhood.",
-            location: "Khar West"
+            beds: 2, sqft: 850,
+            features: ["Near Metro", "Balcony", "Vastu Compliant", "Modern Fittings"],
+            description: "Strategically located in the heart of Ghatkopar East. 5 mins walking distance from Metro and Railway station. Perfect for families looking for connectivity.",
+            location: "Ghatkopar East"
         },
         {
             id: 3,
-            title: "Commercial Office, Santa Cruz",
-            price: "₹ 2.1 Cr",
+            title: "Commercial Office, Vikhroli",
+            price: "₹ 1.8 Cr",
             type: "Commercial",
             image: "images/house3.jpg",
-            beds: 0, sqft: 600,
-            features: ["Main Road Touch", "Private Washroom", "Glass Facade", "24x7 Security"],
-            description: "Grade A boutique office space suitable for CAs, Doctors, or Consultants. High visibility location with excellent connectivity to SV Road and the Station.",
-            location: "Santa Cruz West"
+            beds: 0, sqft: 500,
+            features: ["Main Road Touch", "Grade A Building", "Glass Facade", "24x7 Security"],
+            description: "Boutique office space in the new corporate hub of Vikhroli West. Ideal for consultants, startups, or branch offices. Excellent LBS Road connectivity.",
+            location: "Vikhroli West"
         }
     ];
 
