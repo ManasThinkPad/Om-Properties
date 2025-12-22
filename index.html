@@ -29,6 +29,7 @@
         /* ==================== 2. CORE STYLES ==================== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
+        
         body {
             font-family: var(--font-body);
             color: var(--primary);
@@ -37,19 +38,22 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
+
         h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--primary); }
+        
         .text-gold {
             background: linear-gradient(135deg, var(--gold-start), #b49018);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: inline-block;
         }
+
         a { text-decoration: none; color: inherit; transition: 0.4s ease; }
 
         /* ==================== 3. BACKGROUND (Mobile Optimized) ==================== */
         #canvas-container {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
-            /* Default for desktop: gradient + 3D particles */
+            /* Default Desktop Background */
             background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e2e8f0 100%);
         }
 
@@ -57,13 +61,14 @@
         nav {
             position: fixed; top: 0; width: 100%; padding: 1.2rem 5%;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255, 255, 255, 0.85); /* Slightly more transparent */
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(15, 23, 42, 0.05); z-index: 1000;
             transition: all 0.4s ease;
         }
         .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; color: var(--primary); display: flex; align-items: center; gap: 12px; }
         .logo i { color: var(--gold-start); }
+        
         .nav-links { display: flex; gap: 3rem; list-style: none; }
         .nav-links a { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; position: relative; color: var(--primary); }
         .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--gold-start); transition: width 0.3s; }
@@ -75,15 +80,8 @@
             border-radius: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
             border: 1px solid var(--primary); cursor: pointer; box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.3);
             transition: 0.3s;
-            animation: pulse-gold 3s infinite;
         }
         .btn-gold:hover { background: var(--gold-start); border-color: var(--gold-start); color: var(--primary); transform: translateY(-3px); }
-
-        @keyframes pulse-gold {
-            0% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(15, 23, 42, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0); }
-        }
 
         /* ==================== 5. HERO SECTION ==================== */
         .hero { min-height: 100vh; padding: 9rem 5% 4rem; display: flex; align-items: center; justify-content: space-between; gap: 5rem; }
@@ -110,7 +108,7 @@
         .process-item h3 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--primary); }
         .process-item p { font-size: 0.95rem; color: var(--secondary); max-width: 300px; margin: 0 auto; }
 
-        /* ==================== 8. NEIGHBORHOODS (FIXED) ==================== */
+        /* ==================== 8. NEIGHBORHOODS ==================== */
         .areas-section { padding: 8rem 5%; background: var(--primary); color: white; }
         .area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
         .area-card { position: relative; height: 350px; overflow: hidden; cursor: pointer; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
@@ -120,16 +118,14 @@
         .area-content h3 { color: white; margin: 0; font-size: 1.5rem; }
         .area-content p { font-size: 0.9rem; color: var(--gold-start); margin: 0; text-transform: uppercase; letter-spacing: 1px; }
 
-        /* ==================== 9. FEATURED LISTINGS ==================== */
+        /* ==================== 9. LISTINGS ==================== */
         .listings { padding: 8rem 5%; background: var(--off-white); }
         .section-header { text-align: center; margin-bottom: 5rem; }
         .section-header h2 { font-size: 3rem; margin-top: 1rem; color: var(--primary); }
         .sub-head { color: var(--gold-start); font-weight: 700; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 3rem; }
-        
         .card { background: white; transition: 0.4s ease; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border-radius: 4px; transform-style: preserve-3d; border-bottom: 3px solid transparent; }
         .card:hover { border-bottom: 3px solid var(--primary); }
-        
         .card-img-wrap { position: relative; height: 280px; overflow: hidden; border-radius: 4px 4px 0 0; }
         .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 0.7s; }
         .tag { position: absolute; top: 20px; left: 20px; background: var(--primary); color: white; padding: 6px 14px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; z-index: 2; }
@@ -180,17 +176,27 @@
         .reveal.active { opacity: 1; transform: translateY(0); }
         @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ==================== 14. MOBILE OPTIMIZATION ==================== */
+        /* ==================== 14. MOBILE OPTIMIZATION (CRITICAL FIXES) ==================== */
         @media (max-width: 768px) {
-            #canvas-container { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+            /* Force Static Background to kill 3D lag */
+            #canvas-container { display: none !important; }
+            body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+            
+            /* Tighter Spacing */
             .hero, .listings, .process-section, .areas-section, .testimonial-section, .contact { padding: 4rem 5%; }
             .hero h1 { font-size: 2.5rem; }
+            
+            /* Stack Logic */
             .nav-links { display: none; }
             .hero, .founder-section, .contact-container { flex-direction: column; }
             .stats { grid-template-columns: 1fr 1fr; }
             .process-grid { grid-template-columns: 1fr; gap: 2rem; }
+            
+            /* Image Sizing */
             .hero-img-container { height: 350px; width: 100%; margin-top: 2rem; }
             .founder-img { width: 100%; height: auto; }
+            
+            /* Modal Fix */
             #property-modal > div { grid-template-columns: 1fr; max-height: 85vh; }
             #property-modal img { height: 200px; }
             #property-modal > div > div:last-child { padding: 1.5rem; }
@@ -286,14 +292,14 @@
                 </div>
             </div>
             <div class="area-card">
-                <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600&q=80" alt="Vikhroli">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" alt="Vikhroli">
                 <div class="area-content">
                     <h3>Vikhroli</h3>
                     <p>The Green Corporate Belt</p>
                 </div>
             </div>
             <div class="area-card">
-                <img src="https://images.unsplash.com/photo-1595658657893-a52106a5a4e8?auto=format&fit=crop&w=600&q=80" alt="Powai">
+                <img src="https://images.unsplash.com/photo-1595658657893-a52106a5a4e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Powai">
                 <div class="area-content">
                     <h3>Powai</h3>
                     <p>Premium Lake City</p>
@@ -602,7 +608,7 @@
     window.addEventListener("scroll", reveal);
     document.addEventListener('DOMContentLoaded', renderProperties);
 
-    // Three.js: Particles + Floating Geometry (Desktop Only)
+    // Only init Three.js on Desktop
     if(window.innerWidth > 768) {
         const canvasContainer = document.getElementById('canvas-container');
         const scene = new THREE.Scene();
@@ -612,30 +618,15 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         canvasContainer.appendChild(renderer.domElement);
 
-        // A. Particles (Gold Dust)
         const particlesGeometry = new THREE.BufferGeometry();
-        const particlesCount = 120; 
+        const particlesCount = 100; 
         const posArray = new Float32Array(particlesCount * 3);
-        for(let i = 0; i < particlesCount * 3; i++) { posArray[i] = (Math.random() - 0.5) * 25; }
+        for(let i = 0; i < particlesCount * 3; i++) { posArray[i] = (Math.random() - 0.5) * 20; }
         particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-        const material = new THREE.PointsMaterial({ size: 0.04, color: 0xd4af37, transparent: true, opacity: 0.8 });
+
+        const material = new THREE.PointsMaterial({ size: 0.05, color: 0xd4af37, transparent: true, opacity: 0.8 });
         const particlesMesh = new THREE.Points(particlesGeometry, material);
         scene.add(particlesMesh);
-
-        // B. Floating Wireframes (Architectural Feel)
-        const geoGeometry = new THREE.IcosahedronGeometry(1, 0);
-        const geoMaterial = new THREE.MeshBasicMaterial({ color: 0x0f172a, wireframe: true, transparent: true, opacity: 0.08 });
-        
-        const shape1 = new THREE.Mesh(geoGeometry, geoMaterial);
-        shape1.position.set(-8, 4, -5);
-        shape1.scale.set(2, 2, 2);
-        scene.add(shape1);
-
-        const shape2 = new THREE.Mesh(geoGeometry, geoMaterial);
-        shape2.position.set(8, -4, -5);
-        shape2.scale.set(3, 3, 3);
-        scene.add(shape2);
-
         camera.position.z = 5;
 
         let mouseX = 0;
@@ -647,19 +638,9 @@
 
         function animate() {
             requestAnimationFrame(animate);
-            
-            // Rotate Particles
             particlesMesh.rotation.y += 0.001;
             particlesMesh.rotation.x += mouseY * 0.05;
             particlesMesh.rotation.y += mouseX * 0.05;
-
-            // Rotate Shapes
-            shape1.rotation.x += 0.002;
-            shape1.rotation.y += 0.002;
-            shape2.rotation.x -= 0.001;
-            shape2.rotation.y -= 0.001;
-
-            // Parallax
             camera.position.y = window.scrollY * -0.002;
             renderer.render(scene, camera);
         }
