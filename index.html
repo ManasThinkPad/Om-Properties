@@ -20,7 +20,7 @@
             --gold-start: #d4af37;    /* Metallic Gold */
             --gold-end: #f5d76e;      /* Lighter Gold */
             --white: #ffffff;
-            --off-white: #f1f5f9;     /* Slightly darker white for contrast */
+            --off-white: #f8fafc;
             --font-heading: 'Playfair Display', serif;
             --font-body: 'Manrope', sans-serif;
             --shadow-soft: 0 20px 40px -10px rgba(0,0,0,0.1);
@@ -49,6 +49,7 @@
         /* ==================== 3. BACKGROUND (Mobile Optimized) ==================== */
         #canvas-container {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            /* Default for desktop: gradient + 3D particles */
             background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e2e8f0 100%);
         }
 
@@ -56,8 +57,8 @@
         nav {
             position: fixed; top: 0; width: 100%; padding: 1.2rem 5%;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.85); /* Slightly more transparent */
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(15, 23, 42, 0.05); z-index: 1000;
             transition: all 0.4s ease;
         }
@@ -67,14 +68,22 @@
         .nav-links a { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; position: relative; color: var(--primary); }
         .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--gold-start); transition: width 0.3s; }
         .nav-links a:hover::after { width: 100%; }
+        
         .btn-gold {
-            background: var(--primary); /* Navy Button for contrast */
+            background: var(--primary); 
             color: white; padding: 0.9rem 2.2rem; font-size: 0.85rem;
             border-radius: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
             border: 1px solid var(--primary); cursor: pointer; box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.3);
             transition: 0.3s;
+            animation: pulse-gold 3s infinite;
         }
-        .btn-gold:hover { background: var(--gold-start); border-color: var(--gold-start); color: var(--primary); }
+        .btn-gold:hover { background: var(--gold-start); border-color: var(--gold-start); color: var(--primary); transform: translateY(-3px); }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(15, 23, 42, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0); }
+        }
 
         /* ==================== 5. HERO SECTION ==================== */
         .hero { min-height: 100vh; padding: 9rem 5% 4rem; display: flex; align-items: center; justify-content: space-between; gap: 5rem; }
@@ -97,12 +106,11 @@
         .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem; margin-top: 4rem; }
         .process-item { opacity: 0.9; transition: 0.3s; }
         .process-item:hover { opacity: 1; transform: translateY(-10px); }
-        /* Navy Icon Background */
         .process-icon { font-size: 2rem; color: var(--gold-start); margin-bottom: 1.5rem; display: inline-block; background: var(--primary); width: 80px; height: 80px; line-height: 80px; border-radius: 50%; box-shadow: 0 10px 20px rgba(15,23,42,0.2); }
         .process-item h3 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--primary); }
         .process-item p { font-size: 0.95rem; color: var(--secondary); max-width: 300px; margin: 0 auto; }
 
-        /* ==================== 8. NEIGHBORHOODS (UPDATED) ==================== */
+        /* ==================== 8. NEIGHBORHOODS (FIXED) ==================== */
         .areas-section { padding: 8rem 5%; background: var(--primary); color: white; }
         .area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
         .area-card { position: relative; height: 350px; overflow: hidden; cursor: pointer; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
@@ -118,8 +126,8 @@
         .section-header h2 { font-size: 3rem; margin-top: 1rem; color: var(--primary); }
         .sub-head { color: var(--gold-start); font-weight: 700; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 3rem; }
+        
         .card { background: white; transition: 0.4s ease; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border-radius: 4px; transform-style: preserve-3d; border-bottom: 3px solid transparent; }
-        /* Navy Border on Hover */
         .card:hover { border-bottom: 3px solid var(--primary); }
         
         .card-img-wrap { position: relative; height: 280px; overflow: hidden; border-radius: 4px 4px 0 0; }
@@ -130,7 +138,7 @@
         .card h3 { font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--secondary); }
         .card-details { display: flex; gap: 1.5rem; color: var(--secondary); font-size: 0.85rem; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; }
 
-        /* ==================== 10. TESTIMONIAL (NAVY THEME) ==================== */
+        /* ==================== 10. TESTIMONIAL ==================== */
         .testimonial-section { padding: 8rem 5%; background: var(--primary); text-align: center; color: white; }
         .quote-icon { font-size: 3rem; color: var(--gold-start); opacity: 1; margin-bottom: 2rem; }
         .quote-text { font-family: var(--font-heading); font-size: 2rem; line-height: 1.4; max-width: 900px; margin: 0 auto 3rem; color: white; font-style: italic; }
@@ -159,8 +167,13 @@
         .form-group label { margin-bottom: 0.5rem; display: block; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
         
         footer { background: #020617; color: #94a3b8; padding: 5rem 5% 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
-        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); z-index: 2000; transition: 0.3s; }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); z-index: 2000; transition: 0.3s; animation: pulse-green 2s infinite; }
         .whatsapp-float:hover { transform: scale(1.1); }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
 
         /* Animations & Utilities */
         .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
@@ -208,7 +221,7 @@
             <p>Your trusted partner for buying, selling, and leasing properties in Mumbai's Central Suburbs. We bring legal clarity and transparency to every deal.</p>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
                 <a href="#listings" class="btn-gold">View Collection</a>
-                <a href="#contact" style="padding: 0.9rem 2.2rem; font-weight: 700; border: 1px solid var(--primary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; background: transparent;">Contact Us</a>
+                <a href="#contact" style="padding: 0.9rem 2.2rem; font-weight: 700; border: 1px solid var(--primary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; background: transparent; color: var(--primary);">Contact Us</a>
             </div>
         </div>
         <div class="hero-img-container reveal">
@@ -273,14 +286,14 @@
                 </div>
             </div>
             <div class="area-card">
-                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" alt="Vikhroli">
+                <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600&q=80" alt="Vikhroli">
                 <div class="area-content">
                     <h3>Vikhroli</h3>
                     <p>The Green Corporate Belt</p>
                 </div>
             </div>
             <div class="area-card">
-                <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b91d?auto=format&fit=crop&w=600&q=80" alt="Powai">
+                <img src="https://images.unsplash.com/photo-1595658657893-a52106a5a4e8?auto=format&fit=crop&w=600&q=80" alt="Powai">
                 <div class="area-content">
                     <h3>Powai</h3>
                     <p>Premium Lake City</p>
@@ -459,7 +472,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
-    // 1. DATA (UPDATED TO MATCH AREAS)
+    // 1. DATA (UPDATED)
     const properties = [
         {
             id: 1,
@@ -589,7 +602,7 @@
     window.addEventListener("scroll", reveal);
     document.addEventListener('DOMContentLoaded', renderProperties);
 
-    // Only init Three.js on Desktop
+    // Three.js: Particles + Floating Geometry (Desktop Only)
     if(window.innerWidth > 768) {
         const canvasContainer = document.getElementById('canvas-container');
         const scene = new THREE.Scene();
@@ -599,15 +612,30 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         canvasContainer.appendChild(renderer.domElement);
 
+        // A. Particles (Gold Dust)
         const particlesGeometry = new THREE.BufferGeometry();
-        const particlesCount = 100; 
+        const particlesCount = 120; 
         const posArray = new Float32Array(particlesCount * 3);
-        for(let i = 0; i < particlesCount * 3; i++) { posArray[i] = (Math.random() - 0.5) * 20; }
+        for(let i = 0; i < particlesCount * 3; i++) { posArray[i] = (Math.random() - 0.5) * 25; }
         particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-
-        const material = new THREE.PointsMaterial({ size: 0.05, color: 0xd4af37, transparent: true, opacity: 0.8 });
+        const material = new THREE.PointsMaterial({ size: 0.04, color: 0xd4af37, transparent: true, opacity: 0.8 });
         const particlesMesh = new THREE.Points(particlesGeometry, material);
         scene.add(particlesMesh);
+
+        // B. Floating Wireframes (Architectural Feel)
+        const geoGeometry = new THREE.IcosahedronGeometry(1, 0);
+        const geoMaterial = new THREE.MeshBasicMaterial({ color: 0x0f172a, wireframe: true, transparent: true, opacity: 0.08 });
+        
+        const shape1 = new THREE.Mesh(geoGeometry, geoMaterial);
+        shape1.position.set(-8, 4, -5);
+        shape1.scale.set(2, 2, 2);
+        scene.add(shape1);
+
+        const shape2 = new THREE.Mesh(geoGeometry, geoMaterial);
+        shape2.position.set(8, -4, -5);
+        shape2.scale.set(3, 3, 3);
+        scene.add(shape2);
+
         camera.position.z = 5;
 
         let mouseX = 0;
@@ -619,9 +647,19 @@
 
         function animate() {
             requestAnimationFrame(animate);
+            
+            // Rotate Particles
             particlesMesh.rotation.y += 0.001;
             particlesMesh.rotation.x += mouseY * 0.05;
             particlesMesh.rotation.y += mouseX * 0.05;
+
+            // Rotate Shapes
+            shape1.rotation.x += 0.002;
+            shape1.rotation.y += 0.002;
+            shape2.rotation.x -= 0.001;
+            shape2.rotation.y -= 0.001;
+
+            // Parallax
             camera.position.y = window.scrollY * -0.002;
             renderer.render(scene, camera);
         }
