@@ -54,18 +54,20 @@
 
         /* ==================== 4. NAVIGATION ==================== */
         nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-            z-index: 1000;
-            transition: all 0.3s;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.7); /* More transparent */
+        backdrop-filter: blur(12px); /* The Blur Effect */
+        -webkit-backdrop-filter: blur(12px); /* Safari Support */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+        transition: all 0.3s;
         }
         
         .logo {
@@ -170,6 +172,21 @@
         .founder-content h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
         .founder-quote { font-style: italic; font-size: 1.1rem; color: #475569; border-left: 3px solid var(--accent); padding-left: 1.5rem; margin: 1.5rem 0; }
 
+        <section style="background: var(--primary); color: white; padding: 6rem 5%; text-align: center;">
+        <i class="fa-solid fa-quote-left" style="font-size: 2rem; color: var(--accent); margin-bottom: 2rem;"></i>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p style="font-family: var(--font-heading); font-size: 1.8rem; line-height: 1.4; font-style: italic; margin-bottom: 2rem;">
+                 "Mr. Prakash helped us find our dream flat in Bandra when we had almost given up. His transparency and knowledge of the legal process saved us lakhs. Truly a gentleman."
+                </p>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                    <div style="text-align: left;">
+                        <h4 style="color: var(--accent); margin: 0; text-transform: uppercase; letter-spacing: 1px;">Rahul & Anjali Mehta</h4>
+                        <small style="opacity: 0.7;">Bought in Bandra West, 2024</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+            
         /* ==================== 8. LISTINGS GRID ==================== */
         .listings { padding: 6rem 5%; }
         .section-header { text-align: center; margin-bottom: 4rem; }
@@ -399,9 +416,43 @@
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2025 Om Properties. All Rights Reserved.</p>
-    </footer>
+    <footer style="background: #020617; color: #94a3b8; padding: 4rem 5% 2rem; border-top: 1px solid #1e293b; font-family: 'Lato', sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem;">
+        
+        <div>
+            <div style="color: white; font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                <i class="fa-solid fa-house-chimney" style="color: #d4af37;"></i> OM PROPERTIES
+            </div>
+            <p style="font-size: 0.9rem; line-height: 1.6;">
+                Premium real estate consultancy in Mumbai. Specializing in luxury residential sales, commercial leasing, and SRA redevelopment projects since 2010.
+            </p>
+        </div>
+
+        <div>
+            <h4 style="color: white; margin-bottom: 1.5rem; font-family: 'Playfair Display', serif;">Quick Links</h4>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 0.8rem;"><a href="#home" style="color: inherit; text-decoration: none; transition: 0.3s;">Home</a></li>
+                <li style="margin-bottom: 0.8rem;"><a href="#listings" style="color: inherit; text-decoration: none; transition: 0.3s;">Featured Listings</a></li>
+                <li style="margin-bottom: 0.8rem;"><a href="#about" style="color: inherit; text-decoration: none; transition: 0.3s;">About Founder</a></li>
+                <li style="margin-bottom: 0.8rem;"><a href="#contact" style="color: inherit; text-decoration: none; transition: 0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 style="color: white; margin-bottom: 1.5rem; font-family: 'Playfair Display', serif;">Our Expertise</h4>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 0.8rem;"><i class="fa-solid fa-check" style="color: #d4af37; margin-right: 8px;"></i> Property Valuation</li>
+                <li style="margin-bottom: 0.8rem;"><i class="fa-solid fa-check" style="color: #d4af37; margin-right: 8px;"></i> Legal Documentation</li>
+                <li style="margin-bottom: 0.8rem;"><i class="fa-solid fa-check" style="color: #d4af37; margin-right: 8px;"></i> Home Loans</li>
+                <li style="margin-bottom: 0.8rem;"><i class="fa-solid fa-check" style="color: #d4af37; margin-right: 8px;"></i> NRI Services</li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="border-top: 1px solid #1e293b; margin-top: 3rem; padding-top: 2rem; text-align: center; font-size: 0.8rem;">
+        &copy; 2025 Om Properties. Built with <i class="fa-solid fa-heart" style="color: #d4af37;"></i> in Mumbai.
+    </div>
+</footer>
 
     <a href="https://wa.me/919870870870" class="whatsapp-float" target="_blank">
         <i class="fa-brands fa-whatsapp"></i>
